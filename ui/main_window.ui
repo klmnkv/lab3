@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1100</width>
+    <height>700</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Лабораторные работы №2 и №3 — educationDB (PyQt5 + PostgreSQL)</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="mainLayout">
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>0</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>0</number></property>
+    <item>
+     <widget class="QLabel" name="centralLabel">
+      <property name="textFormat">
+       <enum>Qt::RichText</enum>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignCenter</set>
+      </property>
+      <property name="text">
+       <string>&lt;h2&gt;Лабораторные работы №2 и №3&lt;/h2&gt;&lt;h3&gt;educationDB — сеть магазинов с филиалами&lt;/h3&gt;&lt;hr&gt;&lt;table cellpadding='6'&gt;&lt;tr&gt;&lt;td colspan='2'&gt;&lt;b&gt;📘 ЛР №2&lt;/b&gt; — родительские таблицы (Details + таблица записей):&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;📁&lt;/td&gt;&lt;td&gt;Филиалы — карточка + фото директора&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;📦&lt;/td&gt;&lt;td&gt;Продукты — карточка + ComboBox/список&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan='2'&gt;&lt;br/&gt;&lt;b&gt;📗 ЛР №3&lt;/b&gt; — связанные таблицы:&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;🏪&lt;/td&gt;&lt;td&gt;Магазины (Master-Detail 1:M)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;🛒&lt;/td&gt;&lt;td&gt;Товары в магазинах (M:M)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;📊&lt;/td&gt;&lt;td&gt;VIEW shop_full_info&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</string>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel {
+    background: qlineargradient(
+        x1:0, y1:0, x2:0, y2:1,
+        stop:0 #f0f4f8, stop:1 #d9e2ec
+    );
+    border: 1px solid #bcccdc;
+    border-radius: 8px;
+    padding: 30px;
+    font-size: 14px;
+}</string>
+      </property>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1100</width>
+     <height>24</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="menuLab2">
+    <property name="title">
+     <string>ЛР №2 (родительские таблицы)</string>
+    </property>
+    <addaction name="actBranchDetails"/>
+    <addaction name="actProductDetails"/>
+   </widget>
+   <widget class="QMenu" name="menuLab3">
+    <property name="title">
+     <string>ЛР №3 (связанные таблицы)</string>
+    </property>
+    <addaction name="actBranchSimple"/>
+    <addaction name="actShop"/>
+    <addaction name="actProductSimple"/>
+    <addaction name="actShopProduct"/>
+    <addaction name="separator"/>
+    <addaction name="actView"/>
+    <addaction name="separator"/>
+    <addaction name="actQuit"/>
+   </widget>
+   <widget class="QMenu" name="menuHelp">
+    <property name="title">
+     <string>Справка</string>
+    </property>
+    <addaction name="actAbout"/>
+   </widget>
+   <addaction name="menuLab2"/>
+   <addaction name="menuLab3"/>
+   <addaction name="menuHelp"/>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+  <widget class="QToolBar" name="toolBar">
+   <property name="windowTitle">
+    <string>Основное</string>
+   </property>
+   <property name="movable">
+    <bool>false</bool>
+   </property>
+   <attribute name="toolBarArea">
+    <enum>TopToolBarArea</enum>
+   </attribute>
+   <attribute name="toolBarBreak">
+    <bool>false</bool>
+   </attribute>
+   <addaction name="actTbBranchDetails"/>
+   <addaction name="actTbProductDetails"/>
+   <addaction name="separator"/>
+   <addaction name="actTbBranch"/>
+   <addaction name="actTbShop"/>
+   <addaction name="actTbProduct"/>
+   <addaction name="actTbShopProduct"/>
+   <addaction name="actTbView"/>
+  </widget>
+  <action name="actBranchDetails">
+   <property name="text">
+    <string>📁 Филиалы — карточка (Details)</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+Shift+1</string>
+   </property>
+   <property name="statusTip">
+    <string>Branch_office: Details + фото + ComboBox + таблица</string>
+   </property>
+  </action>
+  <action name="actProductDetails">
+   <property name="text">
+    <string>📦 Продукты — карточка (Details)</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+Shift+2</string>
+   </property>
+   <property name="statusTip">
+    <string>Product: Details + ComboBox/список + таблица</string>
+   </property>
+  </action>
+  <action name="actBranchSimple">
+   <property name="text">
+    <string>📁 Филиалы (упрощённо)</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+1</string>
+   </property>
+  </action>
+  <action name="actShop">
+   <property name="text">
+    <string>🏪 Магазины (1:M)</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+2</string>
+   </property>
+  </action>
+  <action name="actProductSimple">
+   <property name="text">
+    <string>📦 Продукты (упрощённо)</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+3</string>
+   </property>
+  </action>
+  <action name="actShopProduct">
+   <property name="text">
+    <string>🛒 Товары в магазинах (M:M)</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+4</string>
+   </property>
+  </action>
+  <action name="actView">
+   <property name="text">
+    <string>📊 Полная информация (VIEW)</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+5</string>
+   </property>
+  </action>
+  <action name="actQuit">
+   <property name="text">
+    <string>Выход</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+Q</string>
+   </property>
+  </action>
+  <action name="actAbout">
+   <property name="text">
+    <string>О программе</string>
+   </property>
+  </action>
+  <action name="actTbBranchDetails">
+   <property name="text">
+    <string>📁 Филиалы (карт.)</string>
+   </property>
+   <property name="toolTip">
+    <string>ЛР №2: Branch_office Details</string>
+   </property>
+  </action>
+  <action name="actTbProductDetails">
+   <property name="text">
+    <string>📦 Продукты (карт.)</string>
+   </property>
+   <property name="toolTip">
+    <string>ЛР №2: Product Details</string>
+   </property>
+  </action>
+  <action name="actTbBranch">
+   <property name="text">
+    <string>📁 Филиалы</string>
+   </property>
+   <property name="toolTip">
+    <string>ЛР №3: упрощённый вид</string>
+   </property>
+  </action>
+  <action name="actTbShop">
+   <property name="text">
+    <string>🏪 Магазины</string>
+   </property>
+   <property name="toolTip">
+    <string>ЛР №3: Master-Detail 1:M</string>
+   </property>
+  </action>
+  <action name="actTbProduct">
+   <property name="text">
+    <string>📦 Продукты</string>
+   </property>
+   <property name="toolTip">
+    <string>ЛР №3: упрощённый вид</string>
+   </property>
+  </action>
+  <action name="actTbShopProduct">
+   <property name="text">
+    <string>🛒 Товары</string>
+   </property>
+   <property name="toolTip">
+    <string>ЛР №3: M:M</string>
+   </property>
+  </action>
+  <action name="actTbView">
+   <property name="text">
+    <string>📊 VIEW</string>
+   </property>
+   <property name="toolTip">
+    <string>ЛР №3: представление</string>
+   </property>
+  </action>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
